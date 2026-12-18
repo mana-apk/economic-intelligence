@@ -1,148 +1,11 @@
+import os
 from . import db
 # Candidates are not represented as verified or usable feeds. No guessed API endpoints.
 CATALOG='''
-Central Bank of Iran|cbi.ir|iran
-Statistical Center of Iran|amar.org.ir|iran
-Securities and Exchange Organization|seo.ir|stock
-Codal|codal.ir|stock
-Tehran Securities Exchange Technology Management|tsetmc.com|stock
-Tehran Stock Exchange|tse.ir|stock
-Iran Fara Bourse|ifb.ir|stock
-Iran Mercantile Exchange|ime.co.ir|stock
-Iran Energy Exchange|irenex.ir|energy
-Iran Customs Administration|irica.ir|trade
-Ministry of Economic Affairs and Finance|mefa.ir|budget
-Iran Parliament Research Center|rc.majlis.ir|budget
-Plan and Budget Organization|mporg.ir|budget
-Iran Chamber of Commerce|iccima.ir|trade
-Trade Promotion Organization of Iran|tpo.ir|trade
-Ministry of Industry Mine and Trade|mimt.gov.ir|trade
-Ministry of Oil|mop.ir|energy
-National Iranian Oil Company|nioc.ir|energy
-Ministry of Roads and Urban Development|mrud.ir|real-estate
-Ministry of Cooperatives Labour and Social Welfare|mcls.gov.ir|iran
-Iran National Tax Administration|intamedia.ir|budget
-Iran National Standards Organization|inso.gov.ir|trade
-Iran Insurance Central|centinsur.ir|banking
-Iran Deposit Guarantee Fund|idgf.ir|banking
-IRNA|irna.ir|news
-ISNA|isna.ir|news
-Mehr News|mehrnews.com|news
-Donyaye Eqtesad|donya-e-eqtesad.com|news
-Financial Tribune|financialtribune.com|news
-Tejarat News|tejaratnews.com|news
 World Bank|worldbank.org|global
-International Monetary Fund|imf.org|global
-OECD|oecd.org|global
-Bank for International Settlements|bis.org|banking
-World Trade Organization|wto.org|trade
-UN Trade and Development|unctad.org|trade
-United Nations Statistics Division|unstats.un.org|global
-UN Development Programme|undp.org|global
-International Labour Organization|ilo.org|global
-FAO|fao.org|global
-International Energy Agency|iea.org|energy
-OPEC|opec.org|energy
-US Energy Information Administration|eia.gov|energy
-International Renewable Energy Agency|irena.org|energy
 European Central Bank|ecb.europa.eu|banking
-Eurostat|ec.europa.eu/eurostat|global
-European Commission|commission.europa.eu|global
-Federal Reserve|federalreserve.gov|banking
 Federal Reserve Bank of St Louis FRED|fred.stlouisfed.org|global
-Federal Reserve Bank of New York|newyorkfed.org|banking
-Federal Reserve Bank of Atlanta|atlantafed.org|global
-Federal Reserve Bank of Dallas|dallasfed.org|global
-Federal Reserve Bank of Chicago|chicagofed.org|global
-Federal Reserve Bank of Philadelphia|philadelphiafed.org|global
-Federal Reserve Bank of San Francisco|frbsf.org|global
-US Bureau of Labor Statistics|bls.gov|global
-US Bureau of Economic Analysis|bea.gov|global
-US Census Bureau|census.gov|global
-US Treasury|treasury.gov|budget
-US Treasury Fiscal Data|fiscaldata.treasury.gov|budget
-Congressional Budget Office|cbo.gov|budget
-US Securities and Exchange Commission|sec.gov|stock
-US Commodity Futures Trading Commission|cftc.gov|stock
-US Federal Deposit Insurance Corporation|fdic.gov|banking
-US Department of Agriculture|usda.gov|trade
-US International Trade Commission|usitc.gov|trade
-Bank of England|bankofengland.co.uk|banking
-UK Office for National Statistics|ons.gov.uk|global
-UK HM Treasury|gov.uk/government/organisations/hm-treasury|budget
-UK Office for Budget Responsibility|obr.uk|budget
-Bank of Canada|bankofcanada.ca|banking
-Statistics Canada|statcan.gc.ca|global
-Bank of Japan|boj.or.jp|banking
-Statistics Bureau of Japan|stat.go.jp|global
-Ministry of Finance Japan|mof.go.jp|budget
-Reserve Bank of Australia|rba.gov.au|banking
-Australian Bureau of Statistics|abs.gov.au|global
-Reserve Bank of New Zealand|rbnz.govt.nz|banking
-Stats NZ|stats.govt.nz|global
-Swiss National Bank|snb.ch|banking
-Swiss Federal Statistical Office|bfs.admin.ch|global
-Deutsche Bundesbank|bundesbank.de|banking
-Destatis|destatis.de|global
-Banque de France|banque-france.fr|banking
-INSEE|insee.fr|global
-Banca d Italia|bancaditalia.it|banking
-Istat|istat.it|global
-Banco de Espana|bde.es|banking
-INE Spain|ine.es|global
-De Nederlandsche Bank|dnb.nl|banking
-Statistics Netherlands|cbs.nl|global
-Sveriges Riksbank|riksbank.se|banking
-Statistics Sweden|scb.se|global
-Norges Bank|norges-bank.no|banking
-Statistics Norway|ssb.no|global
-Danmarks Nationalbank|nationalbanken.dk|banking
-Statistics Denmark|dst.dk|global
-Central Bank of Republic of Turkiye|tcmb.gov.tr|banking
-TurkStat|tuik.gov.tr|global
-People's Bank of China|pbc.gov.cn|banking
-National Bureau of Statistics China|stats.gov.cn|global
-Hong Kong Monetary Authority|hkma.gov.hk|banking
-Monetary Authority of Singapore|mas.gov.sg|banking
-Singapore Department of Statistics|singstat.gov.sg|global
-Reserve Bank of India|rbi.org.in|banking
-Ministry of Statistics India|mospi.gov.in|global
-Bank of Korea|bok.or.kr|banking
-Statistics Korea|kostat.go.kr|global
-Saudi Central Bank|sama.gov.sa|banking
-Saudi General Authority for Statistics|stats.gov.sa|global
-Central Bank of UAE|centralbank.ae|banking
-Qatar Central Bank|qcb.gov.qa|banking
-Central Bank of Kuwait|cbk.gov.kw|banking
-Central Bank of Oman|cbo.gov.om|banking
-Central Bank of Bahrain|cbb.gov.bh|banking
-Central Bank of Iraq|cbi.iq|banking
-Central Bank of Egypt|cbe.org.eg|banking
-Central Bank of Brazil|bcb.gov.br|banking
-IBGE Brazil|ibge.gov.br|global
-Banco de Mexico|banxico.org.mx|banking
-INEGI Mexico|inegi.org.mx|global
-South African Reserve Bank|resbank.co.za|banking
-Statistics South Africa|statssa.gov.za|global
-Asian Development Bank|adb.org|global
-African Development Bank|afdb.org|global
-Inter-American Development Bank|iadb.org|global
-European Bank for Reconstruction and Development|ebrd.com|global
-Islamic Development Bank|isdb.org|global
-World Gold Council|gold.org|gold
-London Bullion Market Association|lbma.org.uk|gold
-CME Group|cmegroup.com|stock
-NASDAQ|nasdaq.com|stock
-New York Stock Exchange|nyse.com|stock
-London Stock Exchange|londonstockexchange.com|stock
-TradingView|tradingview.com|stock
-Yahoo Finance|finance.yahoo.com|stock
 CoinGecko|coingecko.com|crypto
-CoinMarketCap|coinmarketcap.com|crypto
-Reuters|reuters.com|news
-Associated Press|apnews.com|news
-Financial Times|ft.com|news
-Bloomberg|bloomberg.com|news
 '''
 def entries():
  rows=[]
@@ -154,7 +17,47 @@ def entries():
   if r['name']=='European Central Bank':r.update(id='ecb',access='API',connector='ecb',active=True,status='untested',credibility='official',keyRequired=False,endpoint='https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A',cost='public API',rateLimit='not verified',terms='https://www.ecb.europa.eu/home/disclaimer/html/index.en.html',publicationSchedule='business days')
   if r['name']=='CoinGecko':r.update(id='coingecko',access='API',connector='coingecko',active=False,status='key_required',credibility='provider',keyRequired=True,endpoint='https://api.coingecko.com/api/v3/simple/price',cost='demo or paid depending on plan',terms='https://www.coingecko.com/en/api_terms')
   if r['name'] in ('US Energy Information Administration','Federal Reserve Bank of St Louis FRED'):r.update(access='API',keyRequired=True,status='key_required',credibility='official')
+  if r['name']=='Federal Reserve Bank of St Louis FRED':r.update(id='fred',connector='fred',endpoint='https://api.stlouisfed.org/fred/series/observations',publicationSchedule='daily/monthly official series',terms='https://fred.stlouisfed.org/legal/')
+ for id,name,url,connector,key in [('coinbase','Coinbase Exchange','https://exchange.coinbase.com/','coinbase',False),('arzhaam','Arzhaam','https://arzhaam.ir/','arzhaam',True)]:
+  rows.append(dict(id=id,name=name,url=url,category='crypto' if id=='coinbase' else 'currency',access='API',status='untested',credibility='provider',frequency='five_minutes',keyRequired=key,active=False,cost='check subscription',rateLimit='check provider quota',terms='Operator must approve data rights',endpoint=url,publicationSchedule='market quotes',connector=connector))
+ for id,name,c,cat in [('massive-stock','Massive US equities','massive_stock','stock'),('massive-fx','Massive FX','massive_fx','currency')]:
+  rows.append(dict(id=id,name=name,url='https://massive.com/',category=cat,access='API',status='approval_or_key_required',credibility='provider',frequency='five_minutes',keyRequired=True,active=False,cost='licensed real-time plan required',rateLimit='check provider quota',terms='Operator must approve data display and storage rights',endpoint='https://api.massive.com/',publicationSchedule='market quotes',connector=c))
+ for id,name,url,c in [('fed-news','Federal Reserve monetary releases','https://www.federalreserve.gov/feeds/press_monetary.xml','fed_news'),('bls-calendar','BLS release calendar','https://www.bls.gov/schedule/news_release/bls.ics','bls_calendar')]:
+  rows.append(dict(id=id,name=name,url=url,category='news' if c=='fed_news' else 'calendar',access='RSS' if c=='fed_news' else 'ICS',status='untested',credibility='official',frequency='five_minutes',keyRequired=False,active=True,cost='public',rateLimit='not verified',terms='Official publication metadata only',endpoint=url,publicationSchedule='source-defined',connector=c))
+ for id,name,url,c,cat in [('alpaca-stock','Alpaca US SIP','https://alpaca.markets/','alpaca','stock'),('tsetmc','TSETMC (candidate adapter)','https://www.tsetmc.com/','tsetmc','stock'),('twelve','Twelve Data commodity rates','https://twelvedata.com/','twelve','energy')]:
+  rows.append(dict(id=id,name=name,url=url,category=cat,access='API',status='approval_or_key_required',credibility='candidate' if id=='tsetmc' else 'provider',frequency='five_minutes',keyRequired=id!='tsetmc',active=False,cost='review access and data rights',rateLimit='review quota',terms='Operator approval and live schema verification required',endpoint=url,publicationSchedule='provider observation time',connector=c))
+ rows.append(dict(id='kraken',name='Kraken spot trades',url='https://www.kraken.com/',category='crypto',access='Public HTTP',status='untested',credibility='provider',frequency='five_minutes',keyRequired=False,active=False,cost='public endpoint; review redistribution rights',rateLimit='review quota',terms='Operator approval required',endpoint='https://api.kraken.com/0/public/PostTrade',publicationSchedule='trade timestamp',connector='kraken'))
+ rows.append(dict(id='bls',name='BLS monthly statistics',url='https://www.bls.gov/',category='global',access='API',status='untested',credibility='official',frequency='daily',keyRequired=False,active=True,cost='public API v1',rateLimit='daily budget: five GET requests per scheduled run',terms='Official statistical data; see provider terms',endpoint='https://api.bls.gov/publicAPI/v1/timeseries/data',publicationSchedule='monthly; release date not inferred',connector='bls'))
  return rows
+
+def approved(r):
+ c=r.get('connector')
+ if c in {'worldbank','ecb','fed_news','bls_calendar','bls'}:return True
+ if c not in {'kraken','coinbase','coingecko','fred','arzhaam','massive_stock','massive_fx','tsetmc','twelve','alpaca'}:return False
+ if not (c in {'coinbase','kraken'} and os.getenv('EIP_APPROVE_PUBLIC_MARKETS')=='1') and os.getenv('EIP_APPROVE_'+c.upper())!='1':return False
+ if c=='alpaca':return bool(os.getenv('ALPACA_API_KEY') and os.getenv('ALPACA_API_SECRET'))
+ if c=='tsetmc':
+  from .finance import iran_codes
+  return bool(iran_codes())
+ key={'twelve':'TWELVE_DATA_API_KEY','coingecko':'COINGECKO_API_KEY','fred':'FRED_API_KEY','arzhaam':'ARZHAM_API_KEY','massive_stock':'MASSIVE_API_KEY','massive_fx':'MASSIVE_API_KEY'}.get(c)
+ return not key or bool(os.getenv(key))
 def seed():
- for r in entries():
-  if not db.get('sources',r['id']):db.put('sources',r)
+ # Legacy custom sources cannot publish; fresh registry controls all executable endpoints.
+ catalog=entries(); ids={x['id'] for x in catalog}
+ for r in db.allrows('sources'):
+  if r['id'].startswith('ref-') and r['id'] not in ids:
+   db.remove('sources',r['id']);continue
+  if r['id'] not in ids:
+   r.update(active=False,connector=None,status='unapproved');db.put('sources',r)
+ for r in catalog:
+  if r.get('connector'):
+   r['frequency']='five_minutes' if r['connector'] in {'kraken','coinbase','coingecko','arzhaam','massive_stock','massive_fx','fed_news','bls_calendar','tsetmc','twelve','alpaca'} else ('hourly' if r['connector']=='ecb' else 'daily')
+   r['active']=approved(r)
+   r['status']='untested' if r['active'] else 'approval_or_key_required'
+  db.put('sources',r)
+ if not db.get('settings','schedule_v3'):db.put('settings',{'id':'schedule_v3','enabled':True,'frequency':'source_specific'})
+
+
+
+def enabled(r):
+ return bool(r.get('active') and approved(r) and not (db.get('source_pause_v5',r['id']) or {}).get('paused',False))

@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Economic Intelligence Platform",
-    "version": "0.2.0"
+    "version": "0.6.0"
   },
   "paths": {
     "/api/v1/health": {
@@ -123,6 +123,53 @@
       "get": {
         "summary": "Market",
         "operationId": "market_api_v1_markets__category__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "category",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Category"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/archive/{category}": {
+      "get": {
+        "summary": "Archive",
+        "operationId": "archive_api_v1_archive__category__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "parameters": [
           {
             "name": "category",
@@ -160,6 +207,11 @@
       "get": {
         "summary": "History",
         "operationId": "history_api_v1_history_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "parameters": [
           {
             "name": "category",
@@ -180,6 +232,15 @@
             }
           },
           {
+            "name": "source",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Source"
+            }
+          },
+          {
             "name": "days",
             "in": "query",
             "required": false,
@@ -189,22 +250,6 @@
               "minimum": 1,
               "default": 30,
               "title": "Days"
-            }
-          },
-          {
-            "name": "source",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Source"
             }
           },
           {
@@ -268,6 +313,11 @@
       "get": {
         "summary": "News",
         "operationId": "news_api_v1_news_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "parameters": [
           {
             "name": "cursor",
@@ -340,6 +390,11 @@
       "get": {
         "summary": "Calendar",
         "operationId": "calendar_api_v1_calendar_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "parameters": [
           {
             "name": "cursor",
@@ -412,6 +467,11 @@
       "get": {
         "summary": "Analysis",
         "operationId": "analysis_api_v1_analysis_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "parameters": [
           {
             "name": "cursor",
@@ -478,6 +538,27 @@
             }
           }
         }
+      }
+    },
+    "/api/v1/data-quality": {
+      "get": {
+        "summary": "Data Quality",
+        "operationId": "data_quality_api_v1_data_quality_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
       }
     },
     "/api/v1/sources": {
@@ -889,6 +970,58 @@
         ]
       }
     },
+    "/api/v1/automation/sources/{id}/pause": {
+      "post": {
+        "summary": "Pause Source",
+        "operationId": "pause_source_api_v1_automation_sources__id__pause_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SourcePause"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/automation/status": {
       "get": {
         "summary": "Status",
@@ -1043,43 +1176,6 @@
             "schema": {
               "type": "string",
               "title": "Id"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {}
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/v1/files/{token}": {
-      "get": {
-        "summary": "File",
-        "operationId": "file_api_v1_files__token__get",
-        "parameters": [
-          {
-            "name": "token",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "title": "Token"
             }
           }
         ],
@@ -1338,6 +1434,526 @@
           }
         ]
       }
+    },
+    "/api/v1/audit": {
+      "get": {
+        "summary": "Audit",
+        "operationId": "audit_api_v1_audit_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Cursor"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 500,
+              "minimum": 1,
+              "default": 200,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 200,
+              "default": "",
+              "title": "Q"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Sort"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/finance/instruments": {
+      "get": {
+        "summary": "Instruments",
+        "operationId": "instruments_api_v1_finance_instruments_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/finance/bars/refresh": {
+      "post": {
+        "summary": "Bars Refresh",
+        "operationId": "bars_refresh_api_v1_finance_bars_refresh_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Series"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/finance/bars": {
+      "get": {
+        "summary": "Bars",
+        "operationId": "bars_api_v1_finance_bars_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "instrument",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 100,
+              "title": "Instrument"
+            }
+          },
+          {
+            "name": "interval",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 300,
+              "title": "Interval"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/finance/backtest": {
+      "post": {
+        "summary": "Backtest",
+        "operationId": "backtest_api_v1_finance_backtest_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Backtest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/finance/fundamentals/refresh": {
+      "post": {
+        "summary": "Fundamentals Refresh",
+        "operationId": "fundamentals_refresh_api_v1_finance_fundamentals_refresh_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Filing"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/finance/fundamentals": {
+      "get": {
+        "summary": "Fundamentals",
+        "operationId": "fundamentals_api_v1_finance_fundamentals_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "identifier",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{10}$",
+              "title": "Identifier"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/finance/codal/refresh": {
+      "post": {
+        "summary": "Codal Refresh",
+        "operationId": "codal_refresh_api_v1_finance_codal_refresh_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Filing"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/finance/codal": {
+      "get": {
+        "summary": "Codal",
+        "operationId": "codal_api_v1_finance_codal_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "identifier",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 30,
+              "title": "Identifier"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/finance/holdings": {
+      "get": {
+        "summary": "Holdings",
+        "operationId": "holdings_api_v1_finance_holdings_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "Holding",
+        "operationId": "holding_api_v1_finance_holdings_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Holding"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/finance/holdings/{id}": {
+      "delete": {
+        "summary": "Remove Holding",
+        "operationId": "remove_holding_api_v1_finance_holdings__id__delete",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/finance/monitor": {
+      "get": {
+        "summary": "Monitor",
+        "operationId": "monitor_api_v1_finance_monitor_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -1349,6 +1965,18 @@
             "maxLength": 100,
             "minLength": 1,
             "title": "Metric"
+          },
+          "source": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Source"
+          },
+          "unit": {
+            "type": "string",
+            "maxLength": 50,
+            "minLength": 1,
+            "title": "Unit"
           },
           "operator": {
             "type": "string",
@@ -1367,10 +1995,53 @@
         "type": "object",
         "required": [
           "metric",
+          "source",
+          "unit",
           "operator",
           "threshold"
         ],
         "title": "Alert"
+      },
+      "Backtest": {
+        "properties": {
+          "instrument": {
+            "type": "string",
+            "maxLength": 100,
+            "title": "Instrument"
+          },
+          "interval": {
+            "type": "integer",
+            "title": "Interval"
+          },
+          "fast": {
+            "type": "integer",
+            "maximum": 99.0,
+            "minimum": 2.0,
+            "title": "Fast"
+          },
+          "slow": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 3.0,
+            "title": "Slow"
+          },
+          "feeBps": {
+            "type": "number",
+            "maximum": 1000.0,
+            "minimum": 0.0,
+            "title": "Feebps"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "instrument",
+          "interval",
+          "fast",
+          "slow",
+          "feeBps"
+        ],
+        "title": "Backtest"
       },
       "Chat": {
         "properties": {
@@ -1400,6 +2071,22 @@
         ],
         "title": "Chat"
       },
+      "Filing": {
+        "properties": {
+          "identifier": {
+            "type": "string",
+            "maxLength": 30,
+            "minLength": 1,
+            "title": "Identifier"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "identifier"
+        ],
+        "title": "Filing"
+      },
       "HTTPValidationError": {
         "properties": {
           "detail": {
@@ -1413,13 +2100,66 @@
         "type": "object",
         "title": "HTTPValidationError"
       },
+      "Holding": {
+        "properties": {
+          "metric": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Metric"
+          },
+          "source": {
+            "type": "string",
+            "maxLength": 128,
+            "title": "Source"
+          },
+          "unit": {
+            "type": "string",
+            "maxLength": 50,
+            "title": "Unit"
+          },
+          "quantity": {
+            "type": "number",
+            "maximum": 1000000000000.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Quantity"
+          },
+          "costPerUnit": {
+            "type": "number",
+            "maximum": 1000000000000.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Costperunit"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "metric",
+          "source",
+          "unit",
+          "quantity",
+          "costPerUnit"
+        ],
+        "title": "Holding"
+      },
       "Job": {
         "properties": {
           "type": {
             "type": "string",
-            "const": "collect_all",
+            "enum": [
+              "collect_all",
+              "collect_selected"
+            ],
             "title": "Type",
             "default": "collect_all"
+          },
+          "sourceIds": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "Sourceids"
           }
         },
         "additionalProperties": false,
@@ -1431,12 +2171,26 @@
           "username": {
             "type": "string",
             "maxLength": 128,
+            "minLength": 1,
             "title": "Username"
           },
           "password": {
             "type": "string",
             "maxLength": 256,
+            "minLength": 1,
             "title": "Password"
+          },
+          "otp": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 6
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Otp"
           }
         },
         "additionalProperties": false,
@@ -1452,19 +2206,30 @@
           "username": {
             "type": "string",
             "maxLength": 128,
+            "minLength": 1,
             "title": "Username"
           },
           "password": {
             "type": "string",
             "maxLength": 256,
+            "minLength": 1,
             "title": "Password"
+          },
+          "otp": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 6
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Otp"
           },
           "role": {
             "type": "string",
-            "enum": [
-              "admin",
-              "viewer"
-            ],
+            "const": "viewer",
             "title": "Role",
             "default": "viewer"
           }
@@ -1532,15 +2297,6 @@
       },
       "Schedule": {
         "properties": {
-          "frequency": {
-            "type": "string",
-            "enum": [
-              "hourly",
-              "daily",
-              "weekly"
-            ],
-            "title": "Frequency"
-          },
           "enabled": {
             "type": "boolean",
             "title": "Enabled",
@@ -1549,10 +2305,27 @@
         },
         "additionalProperties": false,
         "type": "object",
-        "required": [
-          "frequency"
-        ],
         "title": "Schedule"
+      },
+      "Series": {
+        "properties": {
+          "instrument": {
+            "type": "string",
+            "maxLength": 100,
+            "title": "Instrument"
+          },
+          "interval": {
+            "type": "integer",
+            "title": "Interval"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "instrument",
+          "interval"
+        ],
+        "title": "Series"
       },
       "Source": {
         "properties": {
@@ -1629,6 +2402,20 @@
           "active"
         ],
         "title": "SourcePatch"
+      },
+      "SourcePause": {
+        "properties": {
+          "paused": {
+            "type": "boolean",
+            "title": "Paused"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "paused"
+        ],
+        "title": "SourcePause"
       },
       "ValidationError": {
         "properties": {

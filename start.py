@@ -1,13 +1,11 @@
-"""One-command local install/start (Python 3.11+). No npm required."""
+"""Local-only launcher. Python 3.11+; dependency installation requires internet."""
 from pathlib import Path
-import sys,os,subprocess,shutil,secrets,venv
+import sys,os,subprocess,secrets,venv
 root=Path(__file__).resolve().parent;os.chdir(root)
 if not (root/'.env').exists():
- password=secrets.token_urlsafe(24);(root/'.env').write_text('EIP_ADMIN_USER=admin\nEIP_ADMIN_PASSWORD='+password+'\nEIP_WORKER=1\n',encoding='utf8');print('Username: admin\nPassword: '+password+'\nStore these privately. Existing users are not reset.',flush=True)
-else:print('Existing .env retained; use your existing login credentials.',flush=True)
-if not (root/'src/fonts/Vazir.woff2').is_file():
- subprocess.run([sys.executable,'scripts/install-fonts.py'],check=True)
-shutil.copytree(root/'public',root/'dist',dirs_exist_ok=True);shutil.copytree(root/'src',root/'dist/src',dirs_exist_ok=True)
+ fd=os.open(root/'.env',os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
+ with os.fdopen(fd,'w') as f:f.write('EIP_PRODUCTION=0\nEIP_PRIVATE_DATA=1\nEIP_ADMIN_USER=admin\nEIP_ADMIN_PASSWORD='+secrets.token_urlsafe(24)+'\nEIP_WORKER=1\n')
+ print('Created private .env. Read administrator password from this file.',flush=True)
 py=root/'.venv'/('Scripts/python.exe' if os.name=='nt' else 'bin/python')
 if not py.exists():venv.EnvBuilder(with_pip=True).create(root/'.venv')
 subprocess.check_call([str(py),'-m','pip','install','-r','requirements.txt'])

@@ -1,0 +1,10 @@
+[Unit]
+Description=EIP independent HTTPS watchdog
+[Service]
+Type=oneshot
+User=eip-monitor
+ExecStart=/usr/bin/python3 /opt/eip-monitor/watchdog.py https://CHANGE-ME.example
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
