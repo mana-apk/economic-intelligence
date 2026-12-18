@@ -1,0 +1,6 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {pages,markets,mockSeries} from '../src/data.js';import {normalizeBase,isMetric,rowsFrom} from '../src/api.js';
+test('22 unique pages, translated labels',()=>{assert.equal(pages.length,22);assert.equal(new Set(pages.map(x=>x[0])).size,22);assert.ok(pages.every(p=>p[1]&&p[2]))});
+test('all market pages have valid sample metrics',()=>{for(const p of pages.filter(p=>['market','overview'].includes(p[4])))assert.ok(markets[p[0]].every(isMetric))});
+test('synthetic history has finite values and increasing dates',()=>{for(const m of Object.values(markets).flat()){let s=mockSeries(m,90);assert.equal(s.length,90);assert.ok(s.every((p,i)=>Number.isFinite(p.value)&&(!i||p.date>s[i-1].date)))}});
+test('only HTTPS backend URLs accepted',()=>{assert.equal(normalizeBase('https://api.example.com/api/v1/'),'https://api.example.com/api/v1');for(const s of ['http://example.com','javascript:alert(1)','https://user:pass@example.com','https://example.com?token=secret'])assert.throws(()=>normalizeBase(s))});
+test('validate collection schema',()=>{assert.deepEqual(rowsFrom({items:[]}),[]);assert.throws(()=>rowsFrom({data:[]}));assert.equal(isMetric({id:'bad',value:NaN}),false)});
