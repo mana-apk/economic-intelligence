@@ -1,0 +1,30 @@
+# Economic Intelligence Platform V0.2
+# PAID: review pricing before deploying. Single instance + persistent SQLite/report storage.
+services:
+  - type: web
+    name: economic-intelligence-api
+    runtime: docker
+    branch: main
+    plan: 0.5c-512mb
+    numInstances: 1
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    disk:
+      name: eip-data
+      mountPath: /data
+      sizeGB: 5
+    envVars:
+      - key: EIP_ADMIN_USER
+        value: admin
+      - key: EIP_ADMIN_PASSWORD
+        sync: false
+      - key: EIP_WORKER
+        value: '1'
+      - key: EIP_CORS_ORIGINS
+        value: https://mana-apk.github.io
+      - key: EIP_DATA_DIR
+        value: /data
+      - key: EIP_AI_ENABLED
+        value: '0'
+      - key: PORT
+        value: '8000'
